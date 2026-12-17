@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puzzle Pop</title>
+  <style>
+    html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+    body{display:grid;place-items:center;background:radial-gradient(circle at 50% 25%,#fff3c4,#f6d36a 45%,#e8a93a);color:#2a2112;overflow:hidden;user-select:none}
+    .wrap{text-align:center;padding:24px}
+    h1{margin:0 0 6px;font-size:2rem}
+    p{margin:0 0 22px;color:#6a5830}
+    .grid{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center;margin:0 auto 20px}
+    .tile{width:72px;height:72px;border-radius:18px;border:0;cursor:pointer;font-size:28px;background:rgba(255,255,255,.75);box-shadow:0 10px 20px -10px rgba(60,40,0,.35);transition:transform .12s ease, background .2s ease}
+    .tile:active{transform:scale(.92)}
+    .tile.pop{background:#fff;transform:scale(1.06)}
+    .score{font-weight:700;font-size:1.2rem;margin-bottom:18px}
+    .cta{display:inline-block;padding:12px 28px;border-radius:999px;background:#2a2112;color:#fff8e6;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Puzzle Pop</h1>
+    <p>Tap the matching fruit to score!</p>
+    <div class="grid" id="grid"></div>
+    <div class="score" id="score">Score: 0</div>
+    <a class="cta" href="#" onclick="return false">Play Now</a>
+  </div>
+  <script>
+    const icons = ['🍋','🍊','🍓','🍋','🍇','🍊','🍓','🍇','🍋'];
+    const grid = document.getElementById('grid');
+    const scoreEl = document.getElementById('score');
+    let score = 0;
+    icons.forEach((icon, i) => {
+      const b = document.createElement('button');
+      b.className = 'tile';
+      b.textContent = icon;
+      b.addEventListener('click', () => {
+        if (icon === '🍋') { score++; b.classList.add('pop'); setTimeout(()=>b.classList.remove('pop'),180); }
+        else { score = Math.max(0, score-1); b.style.transform='scale(.9)'; setTimeout(()=>b.style.transform='',120); }
+        scoreEl.textContent = 'Score: ' + score;
+      });
+      grid.appendChild(b);
+    });
+  </script>
+</body>
+</html>

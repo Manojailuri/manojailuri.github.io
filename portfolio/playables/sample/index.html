@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Playable</title>
+    <style>
+      html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+      body {
+        display: grid; place-items: center;
+        background: radial-gradient(circle at 50% 30%, #2a2f4a, #0b0d12);
+        color: #fff; overflow: hidden; user-select: none;
+      }
+      #stage { text-align: center; }
+      h1 { margin: 0 0 8px; }
+      p { color: #9aa3b5; margin: 0 0 28px; }
+      #target {
+        width: 120px; height: 120px; margin: 0 auto; border-radius: 24px; cursor: pointer;
+        background: linear-gradient(135deg, #6c8cff, #c06cff);
+        box-shadow: 0 16px 40px -10px rgba(108,140,255,.7);
+        transition: transform .1s ease; display: grid; place-items: center; font-size: 42px;
+      }
+      #target:active { transform: scale(.9); }
+      #score { font-size: 1.4rem; font-weight: 700; margin-top: 20px; }
+      .cta {
+        margin-top: 26px; display: inline-block; padding: 12px 26px; border-radius: 999px;
+        background: #fff; color: #111; font-weight: 700; text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <h1>Tap the gem!</h1>
+      <p>This is a placeholder playable ad.</p>
+      <div id="target">💎</div>
+      <div id="score">Score: 0</div>
+      <a class="cta" href="#" onclick="return false">Install Now</a>
+    </div>
+    <script>
+      let score = 0
+      const target = document.getElementById('target')
+      const scoreEl = document.getElementById('score')
+      target.addEventListener('click', () => {
+        score++
+        scoreEl.textContent = 'Score: ' + score
+        target.style.transform = 'rotate(' + (score * 30) + 'deg)'
+      })
+    </script>
+  </body>
+</html>

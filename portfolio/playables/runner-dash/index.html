@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runner Dash</title>
+  <style>
+    html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+    body{display:grid;place-items:center;background:linear-gradient(180deg,#fff7d6 0%,#ffd978 55%,#f2b34a 100%);color:#2a2112;overflow:hidden;user-select:none}
+    .wrap{text-align:center;padding:24px;width:min(420px,92vw)}
+    h1{margin:0 0 6px;font-size:2rem}
+    p{margin:0 0 18px;color:#6a5830}
+    .track{position:relative;height:180px;border-radius:24px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 2px rgba(90,60,10,.08);overflow:hidden;margin-bottom:16px}
+    .ground{position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,#f0c56a,#dea34a)}
+    .hero{position:absolute;left:48px;bottom:44px;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#5b7cfa,#a855f7);display:grid;place-items:center;font-size:28px;box-shadow:0 10px 20px -8px rgba(70,50,120,.5);transition:bottom .18s ease}
+    .hero.jump{bottom:110px}
+    .obstacle{position:absolute;right:40px;bottom:44px;width:34px;height:44px;border-radius:10px;background:#ff7a45}
+    .cloud{position:absolute;top:24px;right:60px;font-size:28px;opacity:.8}
+    .cloud.c2{top:52px;right:180px;font-size:22px;opacity:.6}
+    .score{font-weight:700;font-size:1.2rem;margin-bottom:18px}
+    .cta{display:inline-block;padding:12px 28px;border-radius:999px;background:#2a2112;color:#fff8e6;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:1rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Runner Dash</h1>
+    <p>Tap jump to dodge obstacles!</p>
+    <div class="track" id="track">
+      <div class="cloud">☁️</div>
+      <div class="cloud c2">☁️</div>
+      <div class="hero" id="hero">🏃</div>
+      <div class="obstacle" id="obstacle"></div>
+      <div class="ground"></div>
+    </div>
+    <div class="score" id="score">Distance: 0m</div>
+    <button class="cta" id="jump">Jump!</button>
+  </div>
+  <script>
+    const hero = document.getElementById('hero');
+    const obstacle = document.getElementById('obstacle');
+    const scoreEl = document.getElementById('score');
+    let dist = 0; let ox = 40; let jumping = false;
+    function jump(){
+      if(jumping) return;
+      jumping = true; hero.classList.add('jump');
+      setTimeout(()=>{ hero.classList.remove('jump'); jumping=false; }, 420);
+    }
+    document.getElementById('jump').addEventListener('click', jump);
+    document.getElementById('track').addEventListener('click', jump);
+    setInterval(()=>{
+      ox += 6; if(ox > 380){ ox = -30; dist += 10; scoreEl.textContent = 'Distance: ' + dist + 'm'; }
+      obstacle.style.right = ox + 'px';
+      const heroBottom = jumping ? 110 : 44;
+      if (ox > 280 && ox < 340 && heroBottom < 80) {
+        // hit
+        obstacle.style.background = '#d94848';
+        setTimeout(()=> obstacle.style.background = '#ff7a45', 150);
+        ox = -30;
+      }
+    }, 40);
+  </script>
+</body>
+</html>

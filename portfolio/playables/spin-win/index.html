@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin & Win</title>
+  <style>
+    html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+    body{display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fff6cc,#f7d86f 45%,#e9b84f);color:#2a2112;overflow:hidden;user-select:none}
+    .wrap{text-align:center;padding:24px}
+    h1{margin:0 0 6px;font-size:2rem}
+    p{margin:0 0 20px;color:#6a5830}
+    .wheel-wrap{position:relative;width:240px;height:240px;margin:0 auto 18px}
+    .pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #2a2112;z-index:2;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+    .wheel{width:100%;height:100%;border-radius:50%;border:8px solid #fff8dc;box-shadow:0 16px 36px -14px rgba(60,40,0,.45);background:conic-gradient(#ffcc4d 0 45deg,#fff3b0 45deg 90deg,#ffb347 90deg 135deg,#ffe07a 135deg 180deg,#ffcc4d 180deg 225deg,#fff3b0 225deg 270deg,#ffb347 270deg 315deg,#ffe07a 315deg 360deg);position:relative;transition:transform 2.8s cubic-bezier(.17,.67,.12,1)}
+    .wheel::after{content:'';position:absolute;inset:50% auto auto 50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(135deg,#fff7cc,#f2c94c);box-shadow:0 4px 10px rgba(0,0,0,.15);border:4px solid #fff}
+    .labels span{position:absolute;left:50%;top:50%;font-size:13px;font-weight:800;color:#5a4310;transform-origin:0 0}
+    .labels span:nth-child(1){transform:rotate(22deg) translate(38px,-8px)}
+    .labels span:nth-child(2){transform:rotate(67deg) translate(38px,-8px)}
+    .labels span:nth-child(3){transform:rotate(112deg) translate(38px,-8px)}
+    .labels span:nth-child(4){transform:rotate(157deg) translate(38px,-8px)}
+    .labels span:nth-child(5){transform:rotate(202deg) translate(38px,-8px)}
+    .labels span:nth-child(6){transform:rotate(247deg) translate(38px,-8px)}
+    .labels span:nth-child(7){transform:rotate(292deg) translate(38px,-8px)}
+    .labels span:nth-child(8){transform:rotate(337deg) translate(38px,-8px)}
+    .result{min-height:1.6em;font-weight:700;font-size:1.15rem;margin-bottom:18px;color:#6a4b00}
+    .cta{display:inline-block;padding:12px 28px;border-radius:999px;background:#2a2112;color:#fff8e6;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:1rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Spin & Win</h1>
+    <p>Spin the wheel and claim your prize!</p>
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <div class="wheel" id="wheel">
+        <div class="labels">
+          <span>100</span><span>50</span><span>JACKPOT</span><span>25</span><span>200</span><span>75</span><span>500</span><span>10</span>
+        </div>
+      </div>
+    </div>
+    <div class="result" id="result">Tap spin to play</div>
+    <button class="cta" id="spin">Spin!</button>
+  </div>
+  <script>
+    const wheel = document.getElementById('wheel');
+    const result = document.getElementById('result');
+    const prizes = ['10','100','50','JACKPOT','25','200','75','500'];
+    let rot = 0;
+    document.getElementById('spin').addEventListener('click', () => {
+      const extra = 360 * 4 + Math.floor(Math.random()*360);
+      rot += extra;
+      wheel.style.transform = `rotate(${rot}deg)`;
+      result.textContent = 'Spinning...';
+      setTimeout(() => {
+        const normalized = (360 - (rot % 360)) % 360;
+        const idx = Math.floor(normalized / 45);
+        result.textContent = 'You won: ' + prizes[idx] + '!';
+      }, 2850);
+    });
+  </script>
+</body>
+</html>
