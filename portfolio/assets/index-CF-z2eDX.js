@@ -172,9 +172,9 @@
   </nav>
 
   <header class="site-header">
-    <p class="eyebrow">Interactive HTML5 Portfolio</p>
-    <h1 class="hero-title">Playables that <span class="hero-accent">feel real.</span></h1>
-    <p class="hero-lead">A curated collection of HTML5 playable ads. Browse the thumbnails, then tap or click a card to open the playable.</p>
+    <p class="eyebrow">My Interactive HTML5 Portfolio</p>
+    <h1 class="hero-title">Playable ads I&rsquo;ve built to <span class="hero-accent">feel real.</span></h1>
+    <p class="hero-lead">Welcome to my portfolio. Every playable ad in this collection is designed and built by me — browse the thumbnails, then tap or click a card to open and play it.</p>
     <div class="hero-stats">
       <div class="stat">
         <span class="stat-value">${n}</span>
@@ -199,8 +199,8 @@
   <main class="site-main" id="playables">
     <div class="section-head">
       <div>
-        <p class="section-eyebrow">Selected work</p>
-        <h2 class="section-title">All playables</h2>
+        <p class="section-eyebrow">My work</p>
+        <h2 class="section-title">Playables I&rsquo;ve built</h2>
       </div>
       <p class="section-count">${r}</p>
     </div>
@@ -219,8 +219,8 @@
       <span class="brand-mark brand-mark-sm" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
       </span>
-      <span>Playable Ads Portfolio</span>
+      <span>My Playable Ads Portfolio</span>
     </p>
-    <p class="footer-right">${r} · edit <code>src/projects.js</code> to add more</p>
+    <p class="footer-right">${r} · designed &amp; built by me</p>
   </footer>
 `;var o=Array.from(document.querySelectorAll(`.parallax-layer[data-depth]`)),s=window.matchMedia(`(prefers-reduced-motion: reduce)`);if(o.length&&!s.matches){let e=window.scrollY||0,t=0,n=0,r=e,i=0,a=0,s=0,c=()=>{s=0,r+=(e-r)*.12,i+=(t-i)*.09,a+=(n-a)*.09;for(let e of o){let t=Number(e.dataset.depth||0),n=i*t*160,o=r*t+a*t*80;e.style.transform=`translate3d(${n.toFixed(2)}px, ${o.toFixed(2)}px, 0)`}Math.abs(e-r)<.1&&Math.abs(t-i)<.001&&Math.abs(n-a)<.001||(s=requestAnimationFrame(c))},l=()=>{s||=requestAnimationFrame(c)};window.addEventListener(`scroll`,()=>{e=window.scrollY||0,l()},{passive:!0}),window.addEventListener(`pointermove`,e=>{t=e.clientX/window.innerWidth-.5,n=e.clientY/window.innerHeight-.5,l()},{passive:!0}),window.addEventListener(`resize`,l,{passive:!0}),l()}
