@@ -45,38 +45,133 @@
       </div>
     </a>`}t.innerHTML=`
   <div class="page-bg" aria-hidden="true">
-    <div class="parallax-layer layer-wash" data-depth="0.03"></div>
-    <div class="parallax-layer layer-grid" data-depth="0.06"></div>
-    <div class="parallax-layer layer-orbs" data-depth="0.1">
-      <span class="orb orb-a"></span>
-      <span class="orb orb-b"></span>
-      <span class="orb orb-c"></span>
+    <div class="parallax-layer layer-aurora" data-depth="0.02">
+      <span class="aurora aurora-a"></span>
+      <span class="aurora aurora-b"></span>
+      <span class="aurora aurora-c"></span>
     </div>
-    <div class="parallax-layer layer-shapes" data-depth="0.16">
-      <span class="shape shape-ring"></span>
+
+    <div class="parallax-layer layer-grid" data-depth="0.05"></div>
+
+    <div class="parallax-layer layer-orbits" data-depth="0.09">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bg-orbit-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6d5efc"/>
+            <stop offset="100%" stop-color="#ff6b9d"/>
+          </linearGradient>
+          <linearGradient id="bg-orbit-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#5eead4"/>
+            <stop offset="100%" stop-color="#6d5efc"/>
+          </linearGradient>
+        </defs>
+        <g class="orbit-ring orbit-ring-a">
+          <circle cx="210" cy="230" r="190" fill="none" stroke="url(#bg-orbit-grad)" stroke-width="1.5" stroke-opacity="0.32"/>
+          <circle cx="210" cy="230" r="265" fill="none" stroke="url(#bg-orbit-grad)" stroke-width="1" stroke-opacity="0.18" stroke-dasharray="3 10"/>
+          <circle cx="210" cy="230" r="112" fill="none" stroke="#ff6b9d" stroke-width="1.2" stroke-opacity="0.26" stroke-dasharray="6 10"/>
+          <circle cx="210" cy="40" r="7" fill="#6d5efc" fill-opacity="0.5"/>
+          <circle cx="345" cy="338" r="5" fill="#ff6b9d" fill-opacity="0.55"/>
+        </g>
+        <g class="orbit-ring orbit-ring-b">
+          <circle cx="1190" cy="610" r="240" fill="none" stroke="url(#bg-orbit-grad-2)" stroke-width="1.5" stroke-opacity="0.32"/>
+          <circle cx="1190" cy="610" r="330" fill="none" stroke="url(#bg-orbit-grad-2)" stroke-width="1" stroke-opacity="0.18" stroke-dasharray="4 11"/>
+          <circle cx="1005" cy="430" r="8" fill="#5eead4" fill-opacity="0.45"/>
+          <circle cx="1275" cy="775" r="5" fill="#6d5efc" fill-opacity="0.4"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="parallax-layer layer-ribbons" data-depth="0.13">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="bg-ribbon-1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6d5efc" stop-opacity="0"/>
+            <stop offset="45%" stop-color="#8b7dff" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#ff6b9d" stop-opacity="0.06"/>
+          </linearGradient>
+          <linearGradient id="bg-ribbon-2" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5eead4" stop-opacity="0.05"/>
+            <stop offset="55%" stop-color="#5eead4" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#6d5efc" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="ribbon ribbon-a">
+          <path d="M-80 110 C 220 30 430 230 720 150 S 1210 20 1520 140 L 1520 0 L -80 0 Z" fill="url(#bg-ribbon-1)"/>
+          <path d="M-80 110 C 220 30 430 230 720 150 S 1210 20 1520 140" fill="none" stroke="#6d5efc" stroke-opacity="0.15" stroke-width="1.5"/>
+        </g>
+        <g class="ribbon ribbon-b">
+          <path d="M-80 780 C 260 690 480 890 780 800 S 1230 680 1520 800 L 1520 920 L -80 920 Z" fill="url(#bg-ribbon-2)"/>
+          <path d="M-80 780 C 260 690 480 890 780 800 S 1230 680 1520 800" fill="none" stroke="#5eead4" stroke-opacity="0.22" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="parallax-layer layer-shapes" data-depth="0.2">
+      <span class="shape shape-ring shape-ring-lg"></span>
+      <span class="shape shape-ring shape-ring-md"></span>
       <span class="shape shape-ring shape-ring-sm"></span>
       <span class="shape shape-pill"></span>
       <span class="shape shape-diamond"></span>
+      <span class="shape shape-cross"></span>
       <span class="shape shape-dot shape-dot-a"></span>
       <span class="shape shape-dot shape-dot-b"></span>
       <span class="shape shape-dot shape-dot-c"></span>
+      <span class="shape shape-dot shape-dot-d"></span>
+      <span class="float-tile float-tile-a">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+      </span>
+      <span class="float-tile float-tile-b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg>
+      </span>
     </div>
-    <div class="parallax-layer layer-sparkles" data-depth="0.24">
+
+    <div class="parallax-layer layer-sparkles" data-depth="0.28">
       <span class="sparkle sparkle-a"></span>
       <span class="sparkle sparkle-b"></span>
       <span class="sparkle sparkle-c"></span>
       <span class="sparkle sparkle-d"></span>
+      <span class="sparkle sparkle-e"></span>
+      <span class="sparkle sparkle-f"></span>
     </div>
+
     <div class="parallax-layer layer-noise" data-depth="0.01"></div>
   </div>
 
-  <header class="site-header">
+  <nav class="site-nav" aria-label="Primary">
+    <div class="nav-side nav-side-left">
+      <a class="nav-link is-active" href="#playables">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.6"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.6"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.6"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.6"/>
+        </svg>
+        <span>Playables</span>
+      </a>
+    </div>
+
     <a class="brand" href="./" aria-label="Playable Ads home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
       </span>
       <span class="brand-name">Playable Ads</span>
     </a>
+
+    <div class="nav-side nav-side-right">
+      <span class="nav-count">
+        <span class="nav-count-dot" aria-hidden="true"></span>
+        ${r}
+      </span>
+      <a class="nav-cta" href="#playables">
+        <span>Explore</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <header class="site-header">
     <p class="eyebrow">Interactive HTML5 Portfolio</p>
     <h1 class="hero-title">Playables that <span class="hero-accent">feel real.</span></h1>
     <p class="hero-lead">A curated collection of HTML5 playable ads. Browse the thumbnails, then tap or click a card to open the playable.</p>
@@ -101,7 +196,7 @@
     </div>
   </header>
 
-  <main class="site-main">
+  <main class="site-main" id="playables">
     <div class="section-head">
       <div>
         <p class="section-eyebrow">Selected work</p>
@@ -128,4 +223,4 @@
     </p>
     <p class="footer-right">${r} · edit <code>src/projects.js</code> to add more</p>
   </footer>
-`;var o=Array.from(document.querySelectorAll(`.parallax-layer[data-depth]`)),s=window.matchMedia(`(prefers-reduced-motion: reduce)`);function c(){let e=window.scrollY||0;for(let t of o){let n=Number(t.dataset.depth||0);t.style.transform=`translate3d(0, ${(e*n).toFixed(2)}px, 0)`}}if(o.length&&!s.matches){c();let e=!1;window.addEventListener(`scroll`,()=>{e||(e=!0,requestAnimationFrame(()=>{c(),e=!1}))},{passive:!0})}
+`;var o=Array.from(document.querySelectorAll(`.parallax-layer[data-depth]`)),s=window.matchMedia(`(prefers-reduced-motion: reduce)`);if(o.length&&!s.matches){let e=window.scrollY||0,t=0,n=0,r=e,i=0,a=0,s=0,c=()=>{s=0,r+=(e-r)*.12,i+=(t-i)*.09,a+=(n-a)*.09;for(let e of o){let t=Number(e.dataset.depth||0),n=i*t*160,o=r*t+a*t*80;e.style.transform=`translate3d(${n.toFixed(2)}px, ${o.toFixed(2)}px, 0)`}Math.abs(e-r)<.1&&Math.abs(t-i)<.001&&Math.abs(n-a)<.001||(s=requestAnimationFrame(c))},l=()=>{s||=requestAnimationFrame(c)};window.addEventListener(`scroll`,()=>{e=window.scrollY||0,l()},{passive:!0}),window.addEventListener(`pointermove`,e=>{t=e.clientX/window.innerWidth-.5,n=e.clientY/window.innerHeight-.5,l()},{passive:!0}),window.addEventListener(`resize`,l,{passive:!0}),l()}
